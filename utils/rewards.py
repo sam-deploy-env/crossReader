@@ -15,6 +15,7 @@ def get_rewards_in_db(category_repo, runner_repo, setting_repo):
     for race_label in ["5kms", "10kms"]:
         get_rewards_in_scratch(rewards, race_label, 'M', number_scratch_m, runner_repo)
         get_rewards_in_scratch(rewards, race_label, 'F', number_scratch_f, runner_repo)
+        if race_label == "5kms": continue
         categories = category_repo.get_no_scratch_no_oriol()
         for category in categories:
             number_scratch = number_scratch_f if category.sex == 'F' else number_scratch_m
